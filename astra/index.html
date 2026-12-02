@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f9f8f5">
+  <meta name="description" content="Сравнение Windows vs Linux и модули 1–3 курса ALD Pro.">
+  <title>Astra Learning — Windows → Linux</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./" aria-label="Astra Learning — главная">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        Astra Learning
+      </a>
+      <nav class="views" aria-label="Разделы">
+        <button id="show-feed" type="button" aria-current="page">Лента</button>
+        <button id="show-saved" type="button"><span data-icon="heart" aria-hidden="true"></span> Избранное <span id="saved-count" hidden></span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="layout">
+    <div class="course-header">
+      <h1 class="course-title">Windows <span aria-label="в">→</span> Linux</h1>
+      <button class="text-settings-button" id="open-text-settings" type="button" aria-haspopup="dialog">Текст</button>
+    </div>
+    <div class="course">
+      <aside class="course-index" aria-labelledby="modules-title">
+        <h2 id="modules-title">Разделы</h2>
+        <div class="modules" id="modules"></div>
+        <div class="progress">
+          <span id="course-position"></span>
+          <progress id="course-progress" max="6" value="1" aria-label="Позиция в ленте"></progress>
+        </div>
+      </aside>
+      <section class="stage" id="feed-view" aria-label="Лента уроков">
+        <div class="feed" id="feed" tabindex="0" aria-label="Карточки уроков"></div>
+        <div class="controls" role="group" aria-label="Перелистывание карточек">
+          <button class="icon-button" id="previous" type="button" aria-label="Предыдущая карточка" data-icon="up"></button>
+          <button class="icon-button" id="next" type="button" aria-label="Следующая карточка" data-icon="down"></button>
+        </div>
+        <button class="save icon-button rail-save" id="save-current" type="button" aria-label="Сохранить в избранное" aria-pressed="false" data-icon="heart"></button>
+      </section>
+      <section class="saved" id="saved-view" aria-labelledby="saved-title" hidden>
+        <h2 id="saved-title" tabindex="-1">Избранное</h2>
+        <div id="saved-list"></div>
+      </section>
+    </div>
+  </main>
+  <dialog class="text-settings" id="text-settings" aria-labelledby="text-settings-title">
+    <form method="dialog" id="text-settings-form">
+      <h2 id="text-settings-title">Настройки текста</h2>
+      <fieldset>
+        <legend>Шрифт</legend>
+        <label><input type="radio" name="font" value="serif" checked> PT Serif</label>
+        <label><input type="radio" name="font" value="sans"> Golos Text</label>
+      </fieldset>
+      <fieldset>
+        <legend>Размер текста</legend>
+        <label><input type="radio" name="size" value="small"> Меньше</label>
+        <label><input type="radio" name="size" value="medium" checked> Средний</label>
+        <label><input type="radio" name="size" value="large"> Больше</label>
+      </fieldset>
+      <fieldset>
+        <legend>Межстрочный интервал</legend>
+        <label><input type="radio" name="spacing" value="normal" checked> Обычный</label>
+        <label><input type="radio" name="spacing" value="wide"> Шире</label>
+      </fieldset>
+      <button class="source" type="submit">Готово</button>
+    </form>
+  </dialog>
+  <div class="sr-only" id="status" role="status"></div>
+</body>
+</html>
